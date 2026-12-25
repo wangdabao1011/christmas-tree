@@ -16,14 +16,20 @@
   </head>
   <body>
     <main class="viewport" aria-label="圣诞树夜景">
-      <div class="backdrop" aria-hidden="true"></div>
+      <div class="sky" aria-hidden="true"></div>
       <div class="frame" id="frame">
         <img
           class="photo"
-          src="assets/christmas-tree.jpg"
+          src="assets/christmas-tree-2x.jpg"
+          srcset="
+            assets/christmas-tree.jpg 700w,
+            assets/christmas-tree-2x.jpg 1400w,
+            assets/christmas-tree-3x.jpg 2100w
+          "
+          sizes="(max-aspect-ratio: 700/934) calc(100vh * 700 / 934), min(100vw, calc(100vh * 700 / 934))"
           alt="夜色中挂满彩灯的圣诞树"
-          width="700"
-          height="934"
+          width="1400"
+          height="1868"
         />
         <div class="lights" id="lights" aria-hidden="true"></div>
         <div class="star" id="star" aria-hidden="true">

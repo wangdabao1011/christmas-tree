@@ -31,16 +31,28 @@ body {
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 18%, #1a3b68 0%, var(--night) 58%);
+  background:
+    radial-gradient(ellipse at 78% 14%, rgba(214, 226, 255, 0.2), transparent 26%),
+    radial-gradient(ellipse at 50% 38%, rgba(46, 86, 140, 0.28), transparent 52%),
+    linear-gradient(180deg, #0a1730 0%, #123056 36%, #0c1d36 70%, #07111f 100%);
 }
 
-.backdrop {
+.sky {
   position: absolute;
-  inset: -8%;
-  background:
-    url("assets/christmas-tree.jpg") center / cover no-repeat;
-  filter: blur(28px) saturate(1.1) brightness(0.45);
-  transform: scale(1.08);
+  inset: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 16%, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(1px 1px at 18% 28%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.4px 1.4px at 27% 12%, rgba(255, 248, 230, 0.7), transparent),
+    radial-gradient(1px 1px at 36% 22%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.1px 1.1px at 63% 9%, rgba(255, 255, 255, 0.62), transparent),
+    radial-gradient(1px 1px at 71% 24%, rgba(210, 226, 255, 0.5), transparent),
+    radial-gradient(1.3px 1.3px at 84% 18%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(1px 1px at 91% 31%, rgba(255, 255, 255, 0.42), transparent),
+    radial-gradient(1px 1px at 14% 62%, rgba(255, 255, 255, 0.28), transparent),
+    radial-gradient(1.2px 1.2px at 88% 58%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(circle at 50% 100%, rgba(180, 210, 255, 0.08), transparent 42%);
+  pointer-events: none;
 }
 
 .frame {
@@ -51,7 +63,9 @@ body {
   height: 100dvh;
   transform: translate(-50%, -50%);
   overflow: hidden;
-  box-shadow: 0 0 80px rgba(4, 12, 28, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(186, 214, 255, 0.12),
+    0 18px 60px rgba(2, 8, 20, 0.55);
 }
 
 .photo {
@@ -59,6 +73,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   user-select: none;
   pointer-events: none;
 }
@@ -79,7 +94,7 @@ body {
   border-radius: 50%;
   transform: translate(-50%, -50%);
   mix-blend-mode: screen;
-  box-shadow: 0 0 6px currentColor;
+  box-shadow: 0 0 4px currentColor;
   animation: twinkle var(--dur) ease-in-out var(--delay) infinite;
   will-change: opacity, transform, filter;
 }
@@ -90,8 +105,8 @@ body {
   inset: -70%;
   border-radius: 50%;
   background: inherit;
-  filter: blur(2px);
-  opacity: 0.55;
+  filter: blur(1.4px);
+  opacity: 0.42;
 }
 
 .star {
@@ -254,7 +269,7 @@ body {
   }
 
   .light::after {
-    filter: blur(3px);
+    filter: blur(1.6px);
   }
 }
 
