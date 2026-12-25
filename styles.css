@@ -1,7 +1,10 @@
 :root {
   --night: #071428;
   --star-x: 49.7%;
-  --star-y: 19.4%;
+  --star-y: 19.9%;
+  --star-size: 7.2%;
+  --aw: 700;
+  --ah: 934;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -59,8 +62,9 @@ body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: calc(100dvh * 700 / 934);
-  height: 100dvh;
+  width: min(100vw, calc(100dvh * var(--aw) / var(--ah)));
+  height: min(100dvh, calc(100vw * var(--ah) / var(--aw)));
+  aspect-ratio: var(--aw) / var(--ah);
   transform: translate(-50%, -50%);
   overflow: hidden;
   box-shadow:
@@ -68,11 +72,15 @@ body {
     0 18px 60px rgba(2, 8, 20, 0.55);
 }
 
+.frame picture,
 .photo {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+}
+
+.photo {
+  object-fit: fill;
   object-position: center center;
   user-select: none;
   pointer-events: none;
@@ -113,7 +121,7 @@ body {
   position: absolute;
   left: var(--star-x);
   top: var(--star-y);
-  width: 7.2%;
+  width: var(--star-size);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
 }
@@ -181,6 +189,16 @@ body {
   64% {
     opacity: 0.46;
     transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --star-x: 49.9%;
+    --star-y: 25.1%;
+    --star-size: 4.6%;
+    --aw: 16;
+    --ah: 9;
   }
 }
 

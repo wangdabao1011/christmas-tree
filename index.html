@@ -12,25 +12,36 @@
       content="飘雪的圣诞树夜景，树顶星星与彩灯轻轻闪烁。"
     />
     <title>圣诞树夜景</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=wide2" />
   </head>
   <body>
     <main class="viewport" aria-label="圣诞树夜景">
       <div class="sky" aria-hidden="true"></div>
       <div class="frame" id="frame">
-        <img
-          class="photo"
-          src="assets/christmas-tree-2x.jpg"
-          srcset="
-            assets/christmas-tree.jpg 700w,
-            assets/christmas-tree-2x.jpg 1400w,
-            assets/christmas-tree-3x.jpg 2100w
-          "
-          sizes="(max-aspect-ratio: 700/934) calc(100vh * 700 / 934), min(100vw, calc(100vh * 700 / 934))"
-          alt="夜色中挂满彩灯的圣诞树"
-          width="1400"
-          height="1868"
-        />
+        <picture>
+          <source
+            media="(min-aspect-ratio: 1/1)"
+            srcset="
+              assets/christmas-wide.jpg?v=wide2 1280w,
+              assets/christmas-wide-2x.jpg?v=wide2 2560w,
+              assets/christmas-wide-3x.jpg?v=wide2 3840w
+            "
+            sizes="min(100vw, calc(100vh * 16 / 9))"
+          />
+          <img
+            class="photo"
+            src="assets/christmas-tree-2x.jpg?v=wide2"
+            srcset="
+              assets/christmas-tree.jpg?v=wide2 700w,
+              assets/christmas-tree-2x.jpg?v=wide2 1400w,
+              assets/christmas-tree-3x.jpg?v=wide2 2100w
+            "
+            sizes="min(100vw, calc(100vh * 700 / 934))"
+            alt="夜色中挂满彩灯的圣诞树"
+            width="1400"
+            height="1868"
+          />
+        </picture>
         <div class="lights" id="lights" aria-hidden="true"></div>
         <div class="star" id="star" aria-hidden="true">
           <span class="star-glow"></span>
@@ -38,6 +49,6 @@
       </div>
       <canvas class="snow" id="snow" aria-hidden="true"></canvas>
     </main>
-    <script src="script.js"></script>
+    <script src="script.js?v=wide2"></script>
   </body>
 </html>

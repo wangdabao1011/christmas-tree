@@ -14,11 +14,12 @@
   ];
 
   function treePoint() {
+    const wide = window.innerWidth >= window.innerHeight;
     const t = Math.pow(Math.random(), 0.72);
-    const top = 23.2;
-    const bottom = 71.4;
+    const top = wide ? 29.2 : 23.2;
+    const bottom = wide ? 76.5 : 71.4;
     const y = top + t * (bottom - top);
-    const halfWidth = 2.6 + t * 14.4;
+    const halfWidth = wide ? 1.8 + t * 15.6 : 2.6 + t * 14.4;
     const x = 50 + (Math.random() * 2 - 1) * halfWidth;
     return { x, y, t };
   }
