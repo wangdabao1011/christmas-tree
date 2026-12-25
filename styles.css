@@ -1,0 +1,272 @@
+:root {
+  --night: #071428;
+  --star-x: 50%;
+  --star-y: 18.6%;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--night);
+  overflow: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  color: #f4f7ff;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+}
+
+.viewport {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 18%, #1a3b68 0%, var(--night) 58%);
+}
+
+.backdrop {
+  position: absolute;
+  inset: -8%;
+  background:
+    url("assets/christmas-tree.jpg") center / cover no-repeat;
+  filter: blur(28px) saturate(1.1) brightness(0.45);
+  transform: scale(1.08);
+}
+
+.frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100dvh * 700 / 934);
+  height: 100dvh;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(4, 12, 28, 0.55);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lights,
+.star,
+.snow {
+  pointer-events: none;
+}
+
+.lights {
+  position: absolute;
+  inset: 0;
+}
+
+.light {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  box-shadow: 0 0 6px currentColor;
+  animation: twinkle var(--dur) ease-in-out var(--delay) infinite;
+  will-change: opacity, transform, filter;
+}
+
+.light::after {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  border-radius: 50%;
+  background: inherit;
+  filter: blur(2px);
+  opacity: 0.55;
+}
+
+.star {
+  position: absolute;
+  left: var(--star-x);
+  top: var(--star-y);
+  width: clamp(18px, 4.2vw, 34px);
+  height: clamp(18px, 4.2vw, 34px);
+  transform: translate(-50%, -50%);
+}
+
+.star-glow,
+.star-core,
+.star-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.star-glow {
+  width: 280%;
+  height: 280%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 196, 0.7) 0%,
+    rgba(255, 214, 92, 0.28) 30%,
+    rgba(255, 186, 48, 0.08) 54%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  animation: star-breathe 1.8s ease-in-out infinite;
+}
+
+.star-core {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle, #fffdf2 0 18%, #ffe38a 42%, #ffbf3a 62%, transparent 72%);
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 6px rgba(255, 220, 120, 0.9));
+  animation: star-twinkle 1.8s ease-in-out infinite;
+}
+
+.star-spark {
+  width: 140%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 220, 0.95),
+    transparent
+  );
+  animation: spark 1.8s ease-in-out infinite;
+}
+
+.star-spark-b {
+  width: 2px;
+  height: 140%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 248, 220, 0.95),
+    transparent
+  );
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    filter: brightness(0.75);
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  35% {
+    opacity: 0.95;
+    filter: brightness(1.35);
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  55% {
+    opacity: 0.28;
+    filter: brightness(0.9);
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  78% {
+    opacity: 0.8;
+    filter: brightness(1.2);
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes star-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  62% {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.9) rotate(-8deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12) rotate(0deg);
+  }
+  70% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(0.96) rotate(6deg);
+  }
+}
+
+@keyframes spark {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  40% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.28;
+  }
+}
+
+@media (max-width: 700px) {
+  .frame {
+    box-shadow: none;
+  }
+
+  .light::after {
+    filter: blur(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light,
+  .star-glow,
+  .star-core,
+  .star-spark {
+    animation: none;
+  }
+
+  .light {
+    opacity: 0.85;
+  }
+}
